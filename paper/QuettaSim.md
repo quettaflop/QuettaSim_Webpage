@@ -25,6 +25,10 @@ Our large-scale simulations yield several surprising insights, most notably the 
 - **96 GPUs across 12 nodes** in the largest measured cluster.
 - **26 heterogeneous runs** across three GPU pairings, each tested in both prefill/decode directions.
 
+![Fig. 1a. Peak 16-bit compute and memory bandwidth across the hardware survey.](overview/accelerator-characteristics.svg)
+
+![Fig. 1b. Server racks illustrate the attention–FFN, prefill–decode, and prefill–decode with CPU tools configurations. Rack counts are illustrative.](overview/heterogeneous-configurations.svg)
+
 ## What can QuettaSim simulate?
 
 QuettaSim predicts serving latency, throughput, power, and hourly cluster cost for a given workload, hardware mix, and serving strategy.
@@ -38,21 +42,17 @@ QuettaSim predicts serving latency, throughput, power, and hourly cluster cost f
 
 In prefill–decode disaggregation, the prefill pool processes the prompt and builds its key–value (KV) cache. The cache crosses the link once per request. The decode pool then reuses it as it generates successive tokens. QuettaSim accounts for both the transfer and the work on each device.
 
-## What is the homogeneity wall?
+## The homogeneity wall
 
-Raising the generation speed per user changes which hardware can serve a request economically. Prefill processes many prompt tokens in parallel and can make good use of GPU compute. Fast decode needs enough memory bandwidth to read weights and cached state for each new token. The paper gives Cerebras CS-3 as an example. It can sustain fast decode, yet using it for prefill costs more per input token than using GPUs for that stage.
+[![Fig. 1c. Serving efficiency for Qwen3.8-Flash-Next on SWE-bench.](homogeneity-wall.svg)](../index.html#fig1c)
 
-A homogeneous cluster must make one accelerator choice for both jobs, even when prefill and decode have separate pools. Fix the model and workload, then raise the minimum output tokens/s per user. At each target, keep the highest total tokens per dollar among the single-type deployments that still qualify. Those best values trace the **homogeneity wall** in Fig. 1c. As the speed requirement rises, economical configurations drop out.
+The **brick wall** shows the best tokens per dollar with one device type. At 250 tokens/s per user, follow the arrow up to the **teal line**. The gap is the gain from mixing device types at that same speed target.
 
-A mixed cluster can use the high-bandwidth device only where it pays off. In the AWS–Cerebras design, Trainium handles prefill and sends the prompt’s KV cache to CS-3 for decode. Such a placement **crosses the wall** when, after accounting for the handoff, it serves more total tokens per dollar at the same per-user speed target.
+[Explore individual points in Figure 1c](../index.html#fig1c). The mixed-device frontier includes projected hardware. Total tokens include input and output, estimated at 62.58 per output token.
 
 ### Crossing the wall on existing hardware
 
 For Qwen3.8-Flash-Next on SWE-bench, the paper’s comparison of 16 existing device types sets a target of **1,500 output tokens/s per user**. The best single-type cluster delivers **164,000** total tokens per dollar. The best mixed cluster delivers **1.51 million** at that target, or **9.2×** as many.
-
-[Explore Figure 1c and select individual Pareto points](../index.html#fig1c). Each staircase shows the highest estimated total tokens per dollar among configurations meeting or exceeding the selected P50 interactivity target. The heterogeneous frontier includes projected devices. The figure estimates total tokens using 62.58 total tokens per output token.
-
-The top edge of the brick wall is the best efficiency achievable with one accelerator type at each speed target. At 250 output tokens/s per user, the arrow shows how much higher the heterogeneous frontier reaches.
 
 Across nine model–workload combinations, heterogeneous deployments improve tokens per dollar by 28.1% on average over the interactivity range shared by all nine.
 
@@ -109,3 +109,19 @@ Haoran Wu<sup>*†‡</sup>, Can Xiao<sup>*†§</sup>, Hanzhang Shen<sup>¶</su
 - △ University of Oxford
 
 *Haoran Wu and Can Xiao contributed equally.*
+
+## Cite this paper
+
+[arXiv:2612.15798](https://arxiv.org/abs/2612.15798)
+
+```bibtex
+@misc{wu2026homogeneitywallsystemlevelperspective,
+      title={Beyond the Homogeneity Wall: A System-Level Perspective on Emerging Accelerators for Heterogeneous Agent Serving Clusters},
+      author={Haoran Wu and Can Xiao and Hanzhang Shen and Keran Zheng and Youhe Jiang and Zeyu Cao and Kevin Wong and Cheuk Hang Lau and Zhiwen Mo and Yu Gao and Songqi Wang and Jiayi Nie and Jianyi Cheng and Robert Mullins and Ilia Shumailov and Aaron Zhao},
+      year={2026},
+      eprint={2612.15798},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2612.15798},
+}
+```

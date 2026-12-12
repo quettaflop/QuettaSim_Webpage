@@ -48,7 +48,8 @@
   function render() {
     const width = plot.clientWidth;
     if (!width) return;
-    const h = width < 500 ? 282 : 330;
+    const compact = width < 500;
+    const h = compact ? 300 : 365;
     const left = 43, right = width-16, top = 34, bottom = h-46;
     const minX = Math.min(...cloud.map(p=>p[0]))*.85;
     const minY = Math.min(...cloud.map(p=>p[1]))*.78*totalPerOutput;
@@ -64,7 +65,7 @@
     for (const [v,label] of [[10,'10'],[100,'100'],[1000,'1k'],[5000,'5k']]) {
       svg('text',{x:x(v),y:bottom+18,'text-anchor':'middle'},label);
     }
-    svg('text',{x:(left+right)/2,y:h-3,'text-anchor':'middle'},'P50 interactivity (tokens/s per user)');
+    svg('text',{x:width/2,y:h-3,'text-anchor':'middle'},'P50 interactivity (tokens/s per user)');
     function staircase(rows) {
       let path = 'M' + left + ' ' + y(rows[0][1] * totalPerOutput);
       for (const [rate, efficiency] of rows) {
@@ -73,7 +74,6 @@
       return path;
     }
     const wall = staircase(homogeneous);
-    const wallEnd = x(homogeneous[homogeneous.length - 1][0]);
     const silhouette = wall + ' V' + bottom + ' H' + left + ' Z';
     const defs = svg('defs', {});
     const bricks = svg('pattern', {
@@ -105,9 +105,12 @@
       svg('text', {x: tx, y: ty, class: 'wall-annotation', style: 'fill:' + color,
         'text-anchor': anchor}, label);
     };
-    note(arrowX - 8, (mixedY + wallY) / 2, 'At 250 tok/s', '#25213b', 'end');
-    note(x(7), y(upperAt(heterogeneous)) - 8, 'Heterogeneous frontier', colors.Heterogeneous);
-    note((arrowX + wallEnd) / 2, wallY + 26, 'Homogeneity wall', colors.Homogeneous, 'middle');
+    svg('line', {x1: arrowX, x2: arrowX, y1: wallY, y2: bottom + 4,
+      stroke: '#514760', 'stroke-dasharray': '3 4'});
+    note(arrowX, bottom + 18, String(target), '#25213b', 'middle');
+    note(left + 4, mixedY - 10, compact ? 'Best mixed cluster' : 'Best cluster with a mix of devices', colors.Heterogeneous);
+    note(x(1100), wallY + 30, compact ? 'Homogeneity wall' : 'Homogeneity wall · best single-type cluster',
+      colors.Homogeneous, 'end');
     markers = points.map(p => {
       const cx=x(p.x), cy=y(p.y*totalPerOutput);
       const m=svg('g',{transform:'translate('+cx+' '+cy+')',class:'frontier-marker'});

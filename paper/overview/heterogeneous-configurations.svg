@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 560 486" role="img" aria-labelledby="title description">
+  <title id="title">Heterogeneous serving clusters</title>
+  <desc id="description">Server racks represent device pools. Rubin and Groq 3 LPX exchange activations every layer. AWS Trainium sends the KV cache to Cerebras CS-3 once per request. The circular wafer highlights the WSE-3 processor. Intel D270 sends the KV cache to SambaNova SN50, which exchanges tool calls and results with Intel Xeon. Rack counts are illustrative.</desc>
+  <style>
+    text { font-family: 'Helvetica Neue', Arial, sans-serif; fill: #f6f4ff; text-anchor: middle; }
+    .title { font-size: 16px; font-weight: 600; text-anchor: start; }
+    .name { font-size: 16px; font-weight: 600; }
+    .job { fill: #c3bfd8; font-size: 14px; }
+    .signal { fill: #ece9ff; font-size: 14px; }
+    .frequency { fill: #b8b5d3; font-size: 13px; }
+    .input { color: #79efdc; }
+    .output { color: #c4a7ff; }
+    .tool { color: #ffc399; }
+    .wire { fill: none; stroke: #adaacb; stroke-width: 1.7; marker-end: url(#arrow); }
+    .duplex { marker-start: url(#arrow); }
+    .pulse { stroke: #ecffff; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 4 112; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pulse { animation: transit 3.6s linear infinite; }
+      .exchange { animation-direction: alternate; animation-duration: 2s; }
+      @keyframes transit { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -101; } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#2f284b"/><stop offset="1" stop-color="#171932"/>
+    </linearGradient>
+    <linearGradient id="fascia" x2="0" y2="1">
+      <stop stop-color="#4f5573"/><stop offset="1" stop-color="#252640"/>
+    </linearGradient>
+    <linearGradient id="roof" x2="1" y2="0">
+      <stop stop-color="#6a6d88"/><stop offset="1" stop-color="#3d405c"/>
+    </linearGradient>
+    <pattern id="mesh" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 16 0 32 8 16 16Z" fill="none" stroke="#b4bbda" opacity=".09" stroke-width=".6"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#ccc9e4"/>
+    </marker>
+    <g id="tray">
+      <rect width="23" height="5.7" rx=".6" fill="#13162e"/>
+      <path d="M2 2.2h10 M2 3.7h10" stroke="#71758f" stroke-width=".8"/>
+      <path d="M15 1.8v2.1m2-2.1v2.1" stroke="#4c5472"/>
+      <circle cx="20.4" cy="2.8" r="1.1" fill="currentColor"/>
+    </g>
+    <g id="rack" stroke-linejoin="round">
+      <path d="M0 0 14-7 42-1 28 6Z" fill="url(#roof)" stroke="currentColor" stroke-width=".8"/>
+      <path d="M28 6 42-1V49L28 56Z" fill="#1a1d32" stroke="currentColor" stroke-width=".85"/>
+      <path d="M10 .5 16-2.5 31 .7 25 3.7Z" fill="#22273e" opacity=".8"/>
+      <path d="M31 9 39 5M31 12 39 8M31 15 39 11M31 41 39 37M31 44 39 40M31 47 39 43" stroke="currentColor" opacity=".42"/>
+      <g transform="matrix(1 .214 0 1 0 0)">
+        <rect width="28" height="50" fill="url(#fascia)" stroke="currentColor" stroke-width=".9"/>
+        <path d="M2 3h24" stroke="currentColor" stroke-width="2"/>
+        <g transform="translate(2.5 6)">
+          <use xlink:href="#tray"/><use xlink:href="#tray" y="6.7"/><use xlink:href="#tray" y="13.4"/>
+          <use xlink:href="#tray" y="20.1"/><use xlink:href="#tray" y="26.8"/><use xlink:href="#tray" y="33.5"/>
+        </g>
+      </g>
+    </g>
+    <g id="pool">
+      <path d="M-64 16 -38 3 63 25 37 39Z" fill="#101128" stroke="currentColor" stroke-opacity=".65"/>
+      <path d="M-64 16V20L37 43 63 29V25L37 39Z" fill="currentColor" opacity=".38"/>
+      <use xlink:href="#rack" x="-55" y="-37"/>
+      <use xlink:href="#rack" x="-24" y="-30.4"/>
+      <use xlink:href="#rack" x="7" y="-23.8"/>
+    </g>
+    <g id="nvidia" fill="currentColor">
+      <path d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/>
+    </g>
+    <g id="intel" fill="currentColor">
+      <path d="M20.42 7.345v9.18h1.651v-9.18zM0 7.475v1.737h1.737V7.474zm9.78.352v6.053c0 .513.044.945.13 1.292.087.34.235.618.44.828.203.21.475.359.803.451.334.093.754.136 1.255.136h.216v-1.533c-.24 0-.445-.012-.593-.037a.672.672 0 0 1-.39-.173.693.693 0 0 1-.173-.377 4.002 4.002 0 0 1-.037-.606v-2.182h1.193v-1.416h-1.193V7.827zm-3.505 2.312c-.396 0-.76.08-1.082.241-.327.161-.6.384-.822.668l-.087.117v-.902H2.658v6.256h1.639v-3.214c.018-.588.16-1.02.433-1.299.29-.297.642-.445 1.044-.445.476 0 .841.149 1.082.433.235.284.359.686.359 1.2v3.324h1.663V12.97c.006-.89-.229-1.595-.686-2.09-.458-.495-1.1-.742-1.917-.742zm10.065.006a3.252 3.252 0 0 0-2.306.946c-.29.29-.525.637-.692 1.033a3.145 3.145 0 0 0-.254 1.273c0 .452.08.878.241 1.274.161.395.39.742.674 1.032.284.29.637.526 1.045.693.408.173.86.26 1.342.26 1.397 0 2.262-.637 2.782-1.23l-1.187-.904c-.248.297-.841.699-1.583.699-.464 0-.847-.105-1.138-.321a1.588 1.588 0 0 1-.593-.872l-.019-.056h4.915v-.587c0-.451-.08-.872-.235-1.267a3.393 3.393 0 0 0-.661-1.033 3.013 3.013 0 0 0-1.02-.692 3.345 3.345 0 0 0-1.311-.248zm-16.297.118v6.256h1.651v-6.256zm16.278 1.286c1.132 0 1.664.797 1.664 1.255l-3.32.006c0-.458.525-1.255 1.656-1.261zm7.073 3.814a.606.606 0 0 0-.606.606.606.606 0 0 0 .606.606.606.606 0 0 0 .606-.606.606.606 0 0 0-.606-.606zm-.008.105a.5.5 0 0 1 .002 0 .5.5 0 0 1 .5.501.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .498-.5zm-.233.155v.699h.13v-.285h.093l.173.285h.136l-.18-.297a.191.191 0 0 0 .118-.056c.03-.03.05-.074.05-.136 0-.068-.02-.117-.063-.154-.037-.038-.105-.056-.185-.056zm.13.099h.154c.019 0 .037.006.056.012a.064.064 0 0 1 .037.031c.013.013.012.031.012.056a.124.124 0 0 1-.012.055.164.164 0 0 1-.037.031c-.019.006-.037.013-.056.013h-.154Z"/>
+    </g>
+    <g id="aws" fill="currentColor">
+      <path d="M152.3 4.1l-0.6 0.7-0.4 1.5 0.1 1.1 31 133.5 0.5 1.5 1.1 1.5 0.8 0.6 1.2 0.4 0.7 0.1 32 0 0.9-0.1 1.2-0.5 0.8-0.6 0.6-0.8 0.6-1.1 17.6-79.4 0.3-0.4 0.6-0.1 0.6 0.3 0.3 0.8 17.1 77.8 0.5 1.4 0.5 1 0.6 0.6 0.7 0.5 1.3 0.5 0.7 0.1 32 0 1-0.2 1-0.3 1-0.9 0.6-0.7 0.5-1 31.1-133.5 0.2-1.6-0.1-1.4-0.7-1.2-1-0.7-1-0.3-0.7-0.1-28.4 0-0.9 0.1-1.3 0.6-1.1 0.9-0.5 1-0.6 1.9-16.2 95.5-0.3 0.7-0.7 0.3-0.5-0.2-0.3-0.4-18.1-96.3-0.5-1.5-0.6-1-1.1-1-1.4-0.5-0.8-0.1-26 0-1.8 0.5-0.9 0.5-1 1.1-0.6 1.4-18 95.9-0.4 1.3-0.3 0.2-0.4 0.1-0.5-0.1-0.3-0.5-16.1-94.8-0.5-2.3-0.5-1.2-0.6-0.8-0.9-0.8-1.2-0.4-0.9-0.1-28.4 0-0.8 0.1-1.1 0.4zM56.6 8.3l-4.2 2.9-2.9 2.4-1.5 1.4-3.7 4.3-2.3 3.3-1.5 2.5-1.4 2.8-1.4 3.3-2 5.9-0.1 1.6 0.2 1.3 0.4 1.1 0.7 0.9 0.8 0.5 0.9 0.5 21.9 3.8 2.5 0.3 1.6-0.2 1.1-0.6 1-1.2 0.5-1 1.5-4.6 1-1.9 1.4-2.3 2.5-2.9 2.6-1.9 1.8-1 2-0.9 3.7-1 3.5-0.4 3-0.1 4.4 0.5 1.9 0.5 2.3 0.9 1.7 0.9 1.4 1.1 1.1 1 1.4 1.6 1 1.4 0.9 1.8 1.4 3.9 0.6 2.8 0.5 5.3 0 7.3-0.2 0.3-0.2 0.1-2.9-0.5-5.2-0.6-5-0.1-8.1 0.1-5.8 0.6-3.3 0.4-6.9 1.5-3.4 0.9-4.1 1.4-3.6 1.4-2.9 1.5-2.5 1.4-3.8 2.4-3.7 2.8-2.9 2.7-2.4 2.7-2.3 3.1-1.9 3-1.5 2.6-1.4 3.2-1.4 4.2-0.9 3.7-0.5 3-0.5 5.2 0 4.6 0.4 4.9 0.6 3.3 0.9 3.8 0.9 3 1.5 3.4 1.9 3.6 1.8 2.8 2 2.5 3.4 3.4 4.2 3.2 2.4 1.4 2.8 1.4 2.2 0.9 3 1 3.8 1 2.7 0.4 5.4 0.3 6.1-0.2 5.6-1 4.6-1.4 4.1-1.9 2.4-1.5 2.1-1.4 3.4-2.9 3.1-3.5 3-4.4 2.6-5 0.3-0.3 0.6 0 0.5 0.3 0.3 0.8 3 14.6 0.4 1.5 1 1.7 1.1 1 1.2 0.5 1 0.1 21.9 0 0.8-0.1 1-0.5 0.8-0.7 0.8-0.8 0.4-1.2 0.1-0.7 0-90.7-0.4-5.3-0.6-4-1.4-6.8-1.9-5.7-1.9-4.1-1.4-2.6-2.9-4.2-2.9-3.3-3.7-3.5-3.4-2.4-3.3-1.9-5.2-2.4-4.3-1.5-5.9-1.3-7-1-6.8-0.3-7.9 0.2-4.7 0.6-5.1 0.9-6.6 1.9-5.6 2.4zM385.6 0l-6.1 0.3-6.6 0.9-4.3 1-5.8 1.9-5.3 2.4-4 2.3-4 2.9-3.6 3.5-1.6 1.8-1.9 2.5-2.4 3.8-1.9 4.1-1.4 4.3-1 4.5-0.4 4.7 0 4.8 0.5 4.9 0.9 4.5 0.9 2.9 1.5 3.3 1.8 3.3 1.9 2.6 2.2 2.5 2.7 2.5 3.8 2.9 2.3 1.4 3.4 1.9 3.1 1.4 3.6 1.4 7.5 2.4 18.2 4.4 3.4 0.9 2.6 1 2.2 0.9 2.5 1.5 1.8 1.3 1.8 1.9 1 1.5 1 2.1 0.4 1.7 0.5 2.9-0.1 2.9-0.4 2.4-0.9 2.6-1 1.6-1 1.4-2.1 2-3 1.9-2.1 1-1.5 0.4-2.7 0.6-2.6 0.3-2.7 0.1-4-0.5-3.2-0.9-2.9-1.4-2-1.4-2.3-2.1-1.2-1.5-1.9-2.8-1.9-3.7-1.4-3.6-1.6-5.8-0.5-1.2-1.1-1.3-0.9-0.5-1.3-0.3-2.5 0.3-22 3.8-1.3 0.5-1.2 1.1-0.6 1.1-0.2 1.7 0.2 1.8 0.5 2.3 1.4 5.3 1.4 4 2.4 5.2 2.9 4.8 3.2 4.3 2.8 3 3.1 2.9 3.6 2.8 3.9 2.3 4.8 2.4 3.8 1.4 4.9 1.4 4.8 1 4.5 0.5 7.4 0.2 5.3-0.2 4.9-0.6 6.2-1.3 4.6-1.5 4.6-1.9 4.5-2.3 3.8-2.5 3.4-2.7 3.7-3.6 2.9-3.6 2.3-3.5 2.4-4.5 1.4-3.7 1.5-5.3 0.5-3.5 0.4-5.9-0.4-6-0.5-3.7-1-3.8-0.9-2.8-1-2.3-1.9-3.4-2.8-3.9-3.2-3.4-2.9-2.4-3.5-2.4-2.6-1.4-4.1-1.9-3.6-1.4-6.5-1.9-21.7-5.4-5.4-1.8-2.8-1.5-2.6-1.8-1.2-1.1-1.5-2.1-1-2.4-0.4-2-0.1-2.2 0.1-1.1 0.5-2.3 0.4-1.2 1-1.8 1.1-1.5 1.1-1 1.3-1.1 1.5-0.9 3.4-1.4 2-0.5 3.3-0.4 3.8 0 3.2 0.5 1.6 0.4 2.2 0.9 1.6 0.9 1.4 1 2.3 2.3 1.7 2.2 1.8 3.6 2.1 5.8 1.1 1.4 1.1 0.7 1.7 0.2 2.4-0.3 21.7-3.7 1.2-0.5 0.7-0.5 0.5-0.7 0.5-0.8 0.4-1.4 0-0.9-0.9-3.6-2.3-6.6-1.9-4-1.9-3.2-2.9-4-3.2-3.6-3.5-3.1-3.3-2.3-4.2-2.4-4.3-1.9-4.3-1.4-4.1-0.9-6.5-1zM108.5 75.8l0.3 0.6-0.1 12.8-0.5 5.4-0.4 3.3-1 4.2-1.4 4.3-1.9 4-2 2.9-2.1 2.4-1.8 1.4-1.3 1-3 1.4-3.4 1-3.2 0.4-1.9 0-3.6-0.5-1.8-0.5-2.3-0.9-3-1.9-1.5-1.3-1.1-1.3-1.3-1.9-1-1.9-0.9-2.5-0.5-2-0.5-5.1 0-2.1 0.5-3.5 0.9-3.5 1-2.4 0.9-1.8 2.4-3.3 2.1-2.1 1.8-1.5 2.1-1.4 3.8-1.9 4.2-1.4 4.6-1 5.5-0.4 4.3 0 4.2 0.4z"/>
+      <path d="M0 184.7C0.8 181.6 8.5 180.5 12.9 181.7C17.3 182.9 21.9 188.6 26.5 191.9C31.1 195.2 35.7 198.5 40.4 201.6C45.1 204.7 49.9 207.6 54.8 210.4C59.7 213.2 64.8 215.8 69.8 218.3C74.8 220.8 79.9 223.1 85 225.3C90.1 227.5 95.4 229.5 100.6 231.4C105.9 233.3 111.2 235 116.5 236.7C121.8 238.4 127.2 240 132.6 241.4C138 242.8 143.5 244 149 245.2C154.5 246.4 160 247.5 165.5 248.4C171.1 249.3 176.7 250.1 182.3 250.8C187.9 251.5 193.5 252.2 199.1 252.7C204.8 253.2 210.5 253.4 216.2 253.6C221.9 253.9 227.6 254.1 233.3 254.2C239 254.3 244.8 254.3 250.5 254.1C256.2 253.9 261.9 253.6 267.6 253.2C273.3 252.8 279 252.4 284.6 251.8C290.2 251.2 295.8 250.6 301.4 249.8C307 249 312.6 248 318.1 247C323.6 246 329.1 244.9 334.6 243.7C340.1 242.5 345.5 241 350.9 239.6C356.3 238.2 361.8 236.8 367.1 235.1C372.4 233.4 377.6 231.4 382.8 229.4C388 227.4 393.3 225.3 398.4 223C403.5 220.7 408.8 216 413.5 215.4C418.3 214.8 426.3 216.2 426.9 219.3C427.5 222.4 421.3 229.7 417.3 234.1C413.3 238.5 408 242 403.1 245.5C398.2 249.1 393.2 252.3 388.1 255.4C383 258.5 377.6 261.3 372.3 264C367 266.7 361.6 269.3 356.1 271.6C350.6 273.9 345 276 339.4 277.9C333.8 279.8 328 281.5 322.3 283.1C316.6 284.7 310.8 286.4 305 287.7C299.2 289 293.2 290.1 287.3 291.1C281.4 292.1 275.4 292.9 269.4 293.5C263.4 294.2 257.4 294.6 251.4 295C245.4 295.4 239.3 295.7 233.2 295.8C227.1 295.9 221 295.7 214.9 295.4C208.8 295.2 202.7 294.9 196.7 294.3C190.7 293.8 184.8 293 178.8 292.1C172.9 291.2 166.9 290.3 161 289.1C155.1 287.9 149.3 286.4 143.6 284.9C137.9 283.4 132.3 281.7 126.6 279.9C121 278.1 115.3 276.1 109.7 273.9C104.2 271.7 98.7 269.4 93.3 266.8C87.9 264.3 82.5 261.5 77.2 258.6C72 255.7 66.8 252.5 61.8 249.2C56.8 245.9 51.8 242.4 47 238.7C42.2 235 37.6 231.1 33.1 227C28.6 222.9 24.2 218.7 20 214.3C15.8 209.9 11.3 205.4 8 200.5C4.7 195.6 -0.8 187.8 0 184.7ZM466.3 175.8C470.4 177.2 471.9 178.2 473.7 180.2C475.6 182.2 476.7 185.3 477.4 188C478.1 190.8 478 193.8 477.9 196.7C477.8 199.6 477.2 202.5 476.7 205.4C476.2 208.3 475.8 211.1 475.1 213.9C474.4 216.7 473.4 219.3 472.4 222C471.4 224.7 470.3 227.5 469 230.1C467.7 232.7 466.3 235.2 464.7 237.6C463.1 240 461.5 242.4 459.6 244.7C457.8 247 455.7 249.1 453.6 251.2C451.5 253.3 449.4 255.3 447.2 257.2C445 259.1 442.7 261.3 440.2 262.4C437.7 263.5 433 266 432 263.6C431 261.2 432.4 253.1 434.1 247.9C435.9 242.7 440 237.7 442.5 232.4C445 227.1 447.9 221.5 449 215.9C450.2 210.3 452.2 202.4 449.4 198.9C446.6 195.4 438.2 195.5 432.4 194.9C426.6 194.3 420.3 194.9 414.4 195.5C408.5 196.1 402 199 396.9 198.4C391.8 197.8 383.8 195 383.9 192.1C384 189.2 392.3 184 397.3 181C402.3 178.1 408.1 176.1 413.7 174.4C419.3 172.8 425.2 171.6 431.1 171.1C437 170.6 443.2 170.8 449.1 171.6C455 172.4 462.2 174.4 466.3 175.8Z"/>
+    </g>
+    <path id="cerebras" d="M24 46C11.85 46 2 36.15 2 24S11.85 2 24 2M12.666 37.596c-7.497-6.29-8.474-17.465-2.184-24.962S27.948 4.16 35.445 10.45m-17.78 25.44c-6.562-3.464-9.074-11.594-5.61-18.156 3.465-6.564 11.593-9.075 18.157-5.61M24 33.157a9.156 9.156 0 0 1 0-18.313" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <g id="sambanova" stroke="currentColor" stroke-linecap="round" fill="none">
+      <path d="M2 9C3 5 20 5 23 9S17 24 11 21 1 11 2 9Z" stroke-width="2"/>
+      <path d="M7 6Q23-5 23 10Q24 17 18 20M10 6Q20 0 22 7M14 6Q20 3 22 8M3 10Q6 16 16 19M5 12Q10 16 18 17M7 13Q11 15 19 16" stroke-width="1.1"/>
+    </g>
+    <linearGradient id="silicon" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#eee6ff"/><stop offset=".17" stop-color="#514075"/>
+      <stop offset=".36" stop-color="#302744"/><stop offset=".59" stop-color="#736293"/>
+      <stop offset=".74" stop-color="#272442"/><stop offset="1" stop-color="#bb96e8"/>
+    </linearGradient>
+    <linearGradient id="wafer-die" x1="0" x2="1" y1=".3" y2=".7">
+      <stop stop-color="#b27bdb"/><stop offset=".33" stop-color="#f2ad82"/>
+      <stop offset=".55" stop-color="#ffe5b4"/><stop offset=".83" stop-color="#d99d89"/>
+      <stop offset="1" stop-color="#b585dd"/>
+    </linearGradient>
+    <pattern id="reticles" patternUnits="userSpaceOnUse" width="7.5" height="4.375" x="-26.25" y="-26.25">
+      <rect width="7.5" height="4.375" fill="none" stroke="#422649" stroke-width=".8"/>
+      <path d="M1 1.3h5.5M1 2.6h5.5" stroke="#602e42" stroke-width=".35" opacity=".6"/>
+    </pattern>
+    <g id="wafer-system" class="output">
+      <path d="M-57 22 34 3 65 18  -26 39Z" fill="#13152c" stroke="currentColor" stroke-opacity=".6"/>
+      <path d="M-57 22v4l31 17 91-21v-4l-91 21Z" fill="currentColor" opacity=".35"/>
+      <g transform="translate(55 -38) scale(-1 1)">
+        <use xlink:href="#rack"/><use xlink:href="#rack" x="31" y="6.6"/>
+      </g>
+      <g transform="translate(-16 -2)">
+        <path d="M-10 39A40 40 0 1 1 10 39Z" fill="#11132c" stroke="#c6a5ef" stroke-width="1.1"/>
+        <path d="M-10 36A38 38 0 1 1 10 36Z" fill="url(#silicon)" stroke="#8f82b1" stroke-width=".65"/>
+        <path d="M-28-23A36 36 0 0 1 26-25" fill="none" stroke="#f7e6ff" opacity=".8"/>
+        <rect x="-26.25" y="-26.25" width="52.5" height="52.5" fill="url(#wafer-die)" stroke="#ffdeb1"/>
+        <rect x="-26.25" y="-26.25" width="52.5" height="52.5" fill="url(#reticles)"/>
+        <path d="M-3 33h6" stroke="#dac5ff" stroke-width="1.2"/>
+      </g>
+    </g>
+    <g id="ground">
+      <rect width="560" y="32" height="84" fill="url(#mesh)"/>
+    </g>
+  </defs>
+  <rect width="560" height="486" rx="10" fill="url(#surface)"/>
+  <path d="M18 162H542 M18 324H542" stroke="#655b7a" stroke-width="1"/>
+  <g>
+    <use xlink:href="#ground"/>
+    <text class="title" x="18" y="23">AF · Attention and FFN</text>
+    <use xlink:href="#pool" class="input" transform="translate(93 73)"/>
+    <use xlink:href="#pool" class="output" transform="translate(467 73) scale(-1 1)"/>
+    <path d="M157 85H403" class="wire duplex"/>
+    <path d="M169 85H391" class="pulse exchange" pathLength="100"/>
+    <text class="signal" x="280" y="72">Activations</text>
+    <text class="frequency" x="280" y="105">every layer</text>
+    <g class="input">
+      <title>NVIDIA Vera Rubin</title>
+      <use xlink:href="#nvidia" transform="translate(36 114) scale(1.04)"/>
+      <text x="108" y="132" class="name">Vera Rubin</text>
+    </g>
+    <text x="93" y="150" class="job">Prefill, attention</text>
+    <g class="output">
+      <title>NVIDIA Groq 3 LPX</title>
+      <use xlink:href="#nvidia" transform="translate(406 114) scale(1.04)"/>
+      <text x="482" y="132" class="name">Groq 3 LPX</text>
+    </g>
+    <text x="467" y="150" class="job">FFN</text>
+  </g>
+  <g transform="translate(0 162)">
+    <use xlink:href="#ground"/>
+    <text class="title" x="18" y="23">PD · Prefill and decode</text>
+    <use xlink:href="#pool" class="input" transform="translate(93 73)"/>
+    <use xlink:href="#wafer-system" transform="translate(467 73)"/>
+    <path d="M157 85H405" class="wire"/>
+    <path d="M158 85H391" class="pulse" pathLength="100"/>
+    <text class="signal" x="280" y="72">KV cache</text>
+    <text class="frequency" x="280" y="105">once per request</text>
+    <g class="input">
+      <title>AWS Trainium</title>
+      <use xlink:href="#aws" transform="translate(42 117) scale(0.059)"/>
+      <text x="111" y="132" class="name">Trainium</text>
+    </g>
+    <text x="93" y="150" class="job">Prefill</text>
+    <g class="output">
+      <title>Cerebras CS-3</title>
+      <use xlink:href="#cerebras" transform="translate(430 116) scale(0.44)"/>
+      <text x="481" y="132" class="name">CS-3</text>
+    </g>
+    <text x="467" y="150" class="job">WSE-3 · Decode</text>
+  </g>
+  <g transform="translate(0 324)">
+    <use xlink:href="#ground"/>
+    <text class="title" x="18" y="23">PD + tools · CPU tool execution</text>
+    <use xlink:href="#pool" class="input" transform="translate(80 73) scale(.87)"/>
+    <use xlink:href="#pool" class="output" transform="translate(280 73) scale(.87)"/>
+    <use xlink:href="#pool" class="tool" transform="translate(480 73) scale(-.87 .87)"/>
+    <path d="M136 85H224" class="wire"/>
+    <path d="M137 85H214" class="pulse" pathLength="100"/>
+    <path d="M336 85H424" class="wire duplex"/>
+    <path d="M346 85H414" class="pulse exchange" pathLength="100"/>
+    <text class="signal" x="180" y="71">KV cache</text>
+    <text class="signal" x="380" y="71">Tool calls</text>
+    <g class="input">
+      <title>Intel D270</title>
+      <use xlink:href="#intel" transform="translate(38 109) scale(1.43)"/>
+      <text x="100" y="132" class="name">D270</text>
+    </g>
+    <text x="80" y="150" class="job">Prefill</text>
+    <g class="output">
+      <title>SambaNova SN50</title>
+      <use xlink:href="#sambanova" transform="translate(244 115) scale(0.92)"/>
+      <text x="294" y="132" class="name">SN50</text>
+    </g>
+    <text x="280" y="150" class="job">Decode</text>
+    <g class="tool">
+      <title>Intel Xeon</title>
+      <use xlink:href="#intel" transform="translate(438 109) scale(1.43)"/>
+      <text x="500" y="132" class="name">Xeon</text>
+    </g>
+    <text x="480" y="150" class="job">Tools</text>
+  </g>
+</svg>
